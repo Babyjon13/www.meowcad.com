@@ -2,11 +2,11 @@
 #
 import re,cgi,cgitb,sys
 import os
-import urllib
+from urllib.parse import unquote, parse_qs
 import redis
 import hashlib
 import datetime
-import Cookie
+from http import cookies as Cookie
 import meowaux as mew
 cgitb.enable()
 
@@ -67,10 +67,10 @@ tmp_str = tmp_str.replace( "<!--ANALYTICS-->", analytics)
 
 tmp_str = mew.replaceTemplateMessage( tmp_str, message, messageType )
 
-print "Content-Type: text/html;charset=utf-8"
-print cookie.output()
+print("Content-Type: text/html;charset=utf-8")
+print(cookie.output())
 print
 
-print tmp_str
+print(tmp_str)
 
 

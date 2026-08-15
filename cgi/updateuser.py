@@ -2,10 +2,10 @@
 
 import re,cgi,cgitb,sys
 import os
-import urllib
+from urllib.parse import unquote, parse_qs
 import hashlib
 import meowaux as mew
-import Cookie
+from http import cookies as Cookie
 cgitb.enable()
 
 cookie = Cookie.SimpleCookie()
@@ -63,8 +63,8 @@ else:
   cookie["message"] = "Password updated"
   cookie["messageType"] = "success"
 
-print "Location:usersettings"
-print cookie.output()
+print("Location:usersettings")
+print(cookie.output())
 print
 #print tmp_str
 

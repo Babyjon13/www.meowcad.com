@@ -2,9 +2,9 @@
 
 import re,cgi,cgitb,sys
 import os
-import urllib
+from urllib.parse import unquote, parse_qs
 import meowaux as mew
-import Cookie
+from http import cookies as Cookie
 cgitb.enable()
 
 #### DEBUG

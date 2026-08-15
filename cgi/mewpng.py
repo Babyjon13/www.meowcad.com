@@ -6,8 +6,8 @@ import cgi
 import cgitb
 import sys
 import meowaux as mew
-import urllib
-import Cookie
+from urllib.parse import unquote, parse_qs
+from http import cookies as Cookie
 import json
 
 cgitb.enable();

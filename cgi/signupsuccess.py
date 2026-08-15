@@ -2,8 +2,8 @@
 
 import re,cgi,cgitb,sys
 import os
-import urllib
-import Cookie
+from urllib.parse import unquote, parse_qs
+from http import cookies as Cookie
 import datetime
 import meowaux as mew
 cgitb.enable()
@@ -38,10 +38,10 @@ else:
   tmp_str = tmp_str.replace("<!--USERINDICATOR-->", a )
   tmp_str = tmp_str.replace( "<!--LEFT-->", mew.slurp_file("template/left_template_world.html") )
 
-print "Content-type: text/html; charset=utf-8;"
-print cookie.output()
+print("Content-type: text/html; charset=utf-8;")
+print(cookie.output())
 print
-print tmp_str
+print(tmp_str)
 
 
 

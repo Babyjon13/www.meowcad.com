@@ -59,9 +59,9 @@
 
 import re,cgi,cgitb,sys
 import os
-import urllib
+from urllib.parse import unquote, parse_qs
 import meowaux as mew
-import Cookie
+from http import cookies as Cookie
 import json
 import os.path
 
@@ -99,7 +99,7 @@ def comp_list( userId, projectId ):
   return mew.file_cascade( userId, projectId, os.path.join("json", "component_list_default.json") )
 
 def comp_ele( userId, projectId, json_data ):
-  loc = urllib.unquote( json_data["location"] )
+  loc = unquote( json_data["location"] )
   return mew.file_cascade( userId, projectId, loc )
 
 
@@ -110,7 +110,7 @@ def mod_list( userId, projectId ):
   return mew.file_cascade( userId, projectId, os.path.join("json", "footprint_list_default.json") )
 
 def mod_ele( userId, projectId, json_data ):
-  loc = urllib.unquote( json_data["location"] )
+  loc = unquote( json_data["location"] )
   return mew.file_cascade( userId, projectId, loc )
 
 
@@ -191,8 +191,8 @@ elif op == "PIC":
   sys.exit(0)
 
 
-print "Content-Type: application/json; charset=utf-8"
+print("Content-Type: application/json; charset=utf-8")
 print
-print str_obj
+print(str_obj)
 
 

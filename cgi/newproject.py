@@ -2,7 +2,7 @@
 
 import re,cgi,cgitb,sys
 import os
-import urllib
+from urllib.parse import unquote, parse_qs
 import meowaux as mew
 cgitb.enable()
 
@@ -14,7 +14,7 @@ if ( ("userId" not in cookie_hash) or ("sessionId" not in cookie_hash)  or
   print
   sys.exit(0)
 
-print "Content-Type: text/html;charset=utf-8"
+print("Content-Type: text/html;charset=utf-8")
 print
 
 userId = cookie_hash["userId"]
@@ -40,5 +40,5 @@ tmp_str = tmp_str.replace( "<!--ANALYTICS-->", analytics)
 
 
 
-print tmp_str
+print(tmp_str)
 

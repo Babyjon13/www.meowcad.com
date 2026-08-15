@@ -2,9 +2,9 @@
 
 import re,cgi,cgitb,sys
 import os
-import urllib
+from urllib.parse import unquote, parse_qs
 import meowaux as mew
-import Cookie
+from http import cookies as Cookie
 cgitb.enable()
 
 
@@ -54,8 +54,8 @@ cookie["messageType"] = "success"
 
 #print "Location:manageproject?projectId=" + str(proj["id"])
 #print "Location:project?projectId=" + str(proj["id"])
-print "Location:portfolio"
-print cookie.output()
+print("Location:portfolio")
+print(cookie.output())
 print
 #print tmp_str
 

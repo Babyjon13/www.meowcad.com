@@ -2,9 +2,9 @@
 
 import re,cgi,cgitb,sys
 import os
-import urllib
+from urllib.parse import unquote, parse_qs
 import meowaux as mew
-import Cookie
+from http import cookies as Cookie
 cgitb.enable()
 
 
@@ -109,8 +109,8 @@ if "permissionOption" in form:
 cookie["message"] = "Nothing to update"
 cookie["messageType"] = "error"
 
-print "Location:project?projectId=" + str(projectId)
-print cookie.output()
+print("Location:project?projectId=" + str(projectId))
+print(cookie.output())
 print
 sys.exit(0)
 
