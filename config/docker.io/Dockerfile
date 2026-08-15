@@ -1,4 +1,4 @@
-FROM debian:jessie
+FROM debian:bookworm
 
 # The npm module 'canvas' has a lot of issue and is subseptible
 # to bit-rot.  Periodically the 'npm install -g canvas' will fail
@@ -13,20 +13,23 @@ FROM debian:jessie
 # See: https://github.com/Automattic/node-canvas/wiki/Installation---Ubuntu-and-other-Debian-based-systems
 #
 RUN apt-get update && apt-get install -y git apache2 haproxy \
-  nodejs npm build-essential gcc g++ python \
-  redis-server redis-tools python-redis \
-  imagemagick python-numpy libboost-thread-dev libjpeg-dev libcairo2-dev \
-  libpango1.0-dev libgif-dev \
-  telnet vim
+  nodejs npm build-essential gcc g++ python3 python3-pip \
+  redis-server redis-tools python3-redis \
+  imagemagick python3-numpy libboost-thread-dev libjpeg-dev libcairo2-dev \
+  libpango1.0-dev libgif-dev libssl-dev pkg-config \
+  telnet vim curl wget
 
 #  libjpeg8-dev libpango1.0-dev libgif-dev \
 
-# Enable apahce2 settings and setup 'meow' user with password 'mewmew'.
+# Enable apache2 settings and setup 'meow' user with password 'mewmew'.
 #
 RUN a2enmod rewrite && \
   a2enmod cgi && \
   useradd -m meow && \
   echo 'meow:mewmew' | chpasswd
+
+# Setup Python 3 symlink for backward compatibility
+RUN ln -sf /usr/bin/python3 /usr/bin/python
 
 # Grab git repos
 #  - bleepsix holds the JavaScript editors
@@ -83,7 +86,7 @@ RUN cd /etc/ssl && \
 RUN npm install -g async yargs canvas redis && \
   su meow -c " cd /home/meow && \
   cd /home/meow/www.meowcad.com/js && \
-  npm install async yargs canvas redis "
+  npm install --legacy-peer-deps async yargs canvas redis "
 
 
 
@@ -132,6 +135,9 @@ RUN mv /var/www/template/analytics_template.html analytics_template.meowcad.html
 # keep the container running.
 #
 COPY ./startup_and_persist.sh /root/startup_and_persist.sh
+
+# Set proper permissions for startup script
+RUN chmod +x /root/startup_and_persist.sh
 
 # 80 should redirect to 443.
 #

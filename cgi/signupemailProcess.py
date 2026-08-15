@@ -2,8 +2,8 @@
 
 import re,cgi,cgitb,sys
 import os
-import urllib
-import Cookie
+from urllib.parse import unquote, parse_qs
+from http import cookies as Cookie
 import datetime
 import meowaux as mew
 cgitb.enable()
@@ -40,9 +40,9 @@ template = mew.slurp_file("template/signupresponse.html")
 tmp_str = template.replace("<!--RESPONSE-->", msg )
 
 
-print "Content-type: text/html; charset=utf-8;"
+print("Content-type: text/html; charset=utf-8;")
 print
-print tmp_str
+print(tmp_str)
 
 
 

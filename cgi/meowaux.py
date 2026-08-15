@@ -11,6 +11,8 @@ import uuid
 import json
 import random
 import cgi
+from http import cookies
+from urllib.parse import unquote, parse_qs
 
 ## -- file system and header (cookie) processing functions
 
@@ -216,13 +218,13 @@ def processCookieMessage( cookie, cookieHash ):
 
   msg,msgType = "", ""
   if "message" in cookieHash:
-    msg = str(cookieHash["message"]).decode('string_escape')
+    msg = str(cookieHash["message"]).encode().decode('unicode_escape')
     msg = re.sub( '^\s*"', '', msg )
     msg = re.sub( '"\s*$', '', msg )
 
     if "messageType" in cookieHash:
-      msgType = cookieHash["messageType"].decode('string_escape')
-      msgType = re.sub( '^\s*"', '', msgType )
+      msgType = cookieHash["messageType"].encode().decode('unicode_escape')
+      msgType = re.sub( '^\s*', '', msgType )
       msgType = re.sub( '"\s*$', '', msgType )
 
     expiration = datetime.datetime.now() + datetime.timedelta(days=-1)

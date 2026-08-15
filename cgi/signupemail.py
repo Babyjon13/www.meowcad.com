@@ -2,8 +2,8 @@
 
 import re,cgi,cgitb,sys
 import os
-import urllib
-import Cookie
+from urllib.parse import unquote, parse_qs
+from http import cookies as Cookie
 import datetime
 import meowaux as mew
 cgitb.enable()
@@ -38,7 +38,7 @@ if "email" in form:
 
   em = mew.addEmailSignup( email )
 
-print "Location:" + resultLocation
+print("Location:" + resultLocation)
 print
 
 

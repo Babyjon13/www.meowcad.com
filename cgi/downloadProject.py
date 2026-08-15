@@ -6,8 +6,8 @@ import cgi
 import cgitb
 import sys
 import meowaux as mew
-import urllib
-import Cookie
+from urllib.parse import unquote, parse_qs
+from http import cookies as Cookie
 import json
 import uuid
 import subprocess as sp
@@ -236,9 +236,9 @@ except Exception as e:
 
 obj = readyProjectZipfile( json_container )
 
-print "Content-Type: application/json; charset=utf-8"
+print("Content-Type: application/json; charset=utf-8")
 print
-print json.dumps(obj)
+print(json.dumps(obj))
 
 
 

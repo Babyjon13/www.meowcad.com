@@ -7,7 +7,7 @@ import sys
 import json
 import uuid
 import subprocess as sp
-import Cookie
+from http import cookies as Cookie
 import redis
 import meowaux as mew
 import os
@@ -19,7 +19,7 @@ staging_base = "/home/meow/stage"
 u_id = -1
 
 
-print "Content-Type: application/json"
+print("Content-Type: application/json")
 print
 
 

@@ -2,9 +2,9 @@
 
 import re,cgi,cgitb,sys
 import os
-import urllib
+from urllib.parse import unquote, parse_qs
 import datetime
-import Cookie
+from http import cookies as Cookie
 import meowaux as mew
 cgitb.enable()
 
@@ -65,10 +65,10 @@ if "userName" in cookie_hash:
   cookie["userName"]["expires"] = exp_str
   cookie["userName"]["path"] = "/"
 
-print "Content-type: text/html; charset=utf-8;"
-print cookie.output()
+print("Content-type: text/html; charset=utf-8;")
+print(cookie.output())
 print
-print redirect
+print(redirect)
 
 #print "Location:/index"
 #print cookie.output()

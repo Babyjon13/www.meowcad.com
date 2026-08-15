@@ -2,11 +2,11 @@
 #
 import re,cgi,cgitb,sys
 import os
-import urllib
+from urllib.parse import unquote, parse_qs
 import redis
 import hashlib
 import datetime
-import Cookie
+from http import cookies as Cookie
 import meowaux as mew
 
 import json
@@ -136,9 +136,9 @@ if userType is not None and userType == "user":
 tmp_str = tmp_str.replace( "<!--FOOTER-->", footer )
 tmp_str = tmp_str.replace( "<!--ANALYTICS-->", analytics )
 
-print "Content-Type: text/html;charset=utf-8"
-print cookie.output()
+print("Content-Type: text/html;charset=utf-8")
+print(cookie.output())
 print
-print tmp_str.encode("utf-8")
+print(tmp_str.encode("utf-8"))
 
 

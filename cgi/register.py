@@ -2,8 +2,8 @@
 
 import re,cgi,cgitb,sys
 import os
-import urllib
-import Cookie
+from urllib.parse import unquote, parse_qs
+from http import cookies as Cookie
 import datetime
 import meowaux as mew
 cgitb.enable()
@@ -222,10 +222,10 @@ if "signup_email" in cookie_hash:
   tmp_str = tmp_str.replace( "<!--STICKY_EMAIL-->", 
                             '<input type="hidden" id="sticky_email" value="' +  cookie_hash["signup_email"]  + '" >' ) 
 
-print "Content-type: text/html; charset=utf-8;"
-print cookie.output()
+print("Content-type: text/html; charset=utf-8;")
+print(cookie.output())
 print
-print tmp_str
+print(tmp_str)
 
 
 

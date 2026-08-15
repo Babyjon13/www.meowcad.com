@@ -6,8 +6,8 @@ import cgi
 import cgitb
 import sys
 import meowaux as mew
-import urllib
-import Cookie
+from urllib.parse import unquote, parse_qs
+from http import cookies as Cookie
 import json
 
 cgitb.enable();
@@ -56,7 +56,7 @@ if ( ("userId" in cookie_hash) and ("sessionId" in cookie_hash) and
     if "projectId" in fields:
       projectId = fields["projectId"].value
 
-#raw_name = urllib.unquote( fields["data"].value )
+#raw_name = unquote( fields["data"].value )
 raw_name = fields["data"].value
 jsfnstr = mew.file_cascade_fn( userId, projectId, raw_name )
 jsfn = json.loads( jsfnstr )
